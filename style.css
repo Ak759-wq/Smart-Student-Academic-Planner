@@ -1,0 +1,284 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f5fb;
+    color: #272b3a;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 7%;
+    background-color: white;
+    border-bottom: 1px solid #e8e9f1;
+}
+
+.logo {
+    color: #5e55d8;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    padding: 10px 14px;
+    color: #747989;
+    background-color: transparent;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    color: #5e55d8;
+    background-color: #eeedff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.welcome {
+    padding: 30px;
+    margin-bottom: 25px;
+    background-color: #eae8ff;
+    border-radius: 14px;
+}
+
+.welcome h1,
+.page-heading h1 {
+    margin: 8px 0;
+    font-size: 30px;
+}
+
+.welcome p:last-child,
+.page-heading p:last-child {
+    color: #6f7485;
+}
+
+.small-heading {
+    margin: 0;
+    color: #655bd7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.summary {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #eaebf2;
+    border-radius: 12px;
+}
+
+.summary-card p {
+    margin: 0;
+    color: #777d8c;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    margin: 12px 0 0;
+    color: #5e55d8;
+    font-size: 28px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.card {
+    padding: 24px;
+    margin-bottom: 20px;
+    background-color: white;
+    border: 1px solid #eaebf2;
+    border-radius: 12px;
+}
+
+.card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #7b8090;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.card-heading p {
+    margin: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin: 15px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+    background-color: white;
+    border: 1px solid #dfe1ea;
+    border-radius: 7px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #dcd9ff;
+    border-color: #6c63e8;
+}
+
+#taskFilter {
+    width: auto;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.primary-button {
+    margin-top: 22px;
+    padding: 12px;
+    color: white;
+    background-color: #6c63e8;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.primary-button:hover {
+    background-color: #554bd0;
+}
+
+.item {
+    padding: 16px;
+    margin-top: 12px;
+    background-color: #f9f9fd;
+    border: 1px solid #ededf4;
+    border-radius: 8px;
+}
+
+.item h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.item p {
+    margin: 5px 0;
+}
+
+.completed {
+    color: #9b9eaa;
+    text-decoration: line-through;
+}
+
+.item-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.complete-button,
+.delete-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.complete-button {
+    color: #267d53;
+    background-color: #e2f6eb;
+}
+
+.delete-button {
+    color: #c04444;
+    background-color: #ffebeb;
+}
+
+.empty-message {
+    padding: 20px;
+    text-align: center;
+    background-color: #f9f9fd;
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    .nav-button {
+        padding: 8px;
+    }
+
+    .summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1,
+    .page-heading h1 {
+        font-size: 25px;
+    }
+}

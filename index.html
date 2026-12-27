@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyFlow | Academic Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">✦ StudyFlow</div>
+
+        <nav>
+            <button class="nav-button active" data-page="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-button" data-page="tasks">
+                My Tasks
+            </button>
+
+            <button class="nav-button" data-page="schedule">
+                Study Schedule
+            </button>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section id="dashboard" class="page">
+
+            <div class="welcome">
+                <p class="small-heading">YOUR STUDY SPACE</p>
+                <h1>Welcome back, Student! 👋</h1>
+                <p>Stay organized and make progress every day.</p>
+            </div>
+
+            <div class="summary">
+
+                <div class="summary-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Study Sessions</p>
+                    <h2 id="totalSessions">0</h2>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Upcoming Tasks</h2>
+                        <p>Your pending tasks sorted by deadline.</p>
+                    </div>
+                </div>
+
+                <div id="dashboardTasks"></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Next Study Session</h2>
+                        <p>Your next planned study session.</p>
+                    </div>
+                </div>
+
+                <div id="dashboardSession"></div>
+
+            </div>
+
+        </section>
+
+        <section id="tasks" class="page" hidden>
+
+            <div class="page-heading">
+                <p class="small-heading">STAY ON TRACK</p>
+                <h1>My Tasks</h1>
+                <p>Manage your assignments, exams, and other work.</p>
+            </div>
+
+            <div class="two-column">
+
+                <div class="card">
+
+                    <h2>Add a Task</h2>
+                    <p>Fill in the details below.</p>
+
+                    <form id="taskForm">
+
+                        <label for="taskName">Task name</label>
+                        <input
+                            type="text"
+                            id="taskName"
+                            placeholder="Example: Complete Java assignment"
+                            required
+                        >
+
+                        <label for="taskType">Category</label>
+                        <select id="taskType">
+                            <option value="Assignment">Assignment</option>
+                            <option value="Exam">Exam</option>
+                            <option value="Study">Study</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="taskDate">Deadline</label>
+                        <input type="date" id="taskDate" required>
+
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+
+                        <button type="submit" class="primary-button">
+                            + Add Task
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h2>Your Tasks</h2>
+                            <p>Keep track of your progress.</p>
+                        </div>
+
+                        <select id="taskFilter" aria-label="Filter tasks">
+                            <option value="All">All Tasks</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+
+                    </div>
+
+                    <div id="taskList"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="schedule" class="page" hidden>
+
+            <div class="page-heading">
+                <p class="small-heading">PLAN YOUR TIME</p>
+                <h1>Study Schedule</h1>
+                <p>Make time for the subjects that matter.</p>
+            </div>
+
+            <div class="two-column">
+
+                <div class="card">
+
+                    <h2>Add a Study Session</h2>
+                    <p>Choose a subject, date, and time.</p>
+
+                    <form id="sessionForm">
+
+                        <label for="subjectName">Subject</label>
+                        <input
+                            type="text"
+                            id="subjectName"
+                            placeholder="Example: Mathematics"
+                            required
+                        >
+
+                        <label for="sessionDate">Date</label>
+                        <input type="date" id="sessionDate" required>
+
+                        <label for="sessionTime">Time</label>
+                        <input type="time" id="sessionTime" required>
+
+                        <label for="sessionDuration">
+                            Duration in minutes
+                        </label>
+
+                        <input
+                            type="number"
+                            id="sessionDuration"
+                            placeholder="Example: 60"
+                            min="1"
+                            required
+                        >
+
+                        <button type="submit" class="primary-button">
+                            + Add Session
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Your Study Sessions</h2>
+                    <p>Your planned sessions will appear here.</p>
+
+                    <div id="sessionList"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
