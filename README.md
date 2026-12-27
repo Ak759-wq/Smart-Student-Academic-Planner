@@ -1,1 +1,2 @@
 # Smart-Student-Academic-Planner
+**StudyFlow – Smart Academic Planner** is a simple website that helps students manage their academic tasks and study schedules. Users can add assignments and exams, set deadlines and priorities, mark tasks as completed, and plan study sessions. A dashboard shows their progress and upcoming activities.
